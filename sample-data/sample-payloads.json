@@ -1,0 +1,52 @@
+{
+  "auth": {
+    "register": {
+      "name": "Dr. Kiran",
+      "email": "kiran@healthcare.com",
+      "password": "Doctor@123",
+      "role": "doctor"
+    },
+    "login": {
+      "email": "admin@healthcare.com",
+      "password": "Admin@123"
+    }
+  },
+  "patients": {
+    "create": {
+      "name": "Sanjana Nair",
+      "age": 34,
+      "gender": "Female",
+      "disease": "Viral Fever",
+      "status": "Admitted"
+    },
+    "update": {
+      "status": "Discharged"
+    }
+  },
+  "resources": {
+    "update": {
+      "totalBeds": 140,
+      "availableBeds": 46,
+      "icuBeds": 35,
+      "availableICU": 4,
+      "staffCount": 72
+    }
+  },
+  "emergency": {
+    "create": {
+      "message": "Multiple trauma admissions from road accident",
+      "vitals": {
+        "heart_rate": 138,
+        "systolic_bp": 86,
+        "oxygen_saturation": 88,
+        "respiratory_rate": 30
+      }
+    }
+  },
+  "predict": {
+    "create": {
+      "history": [32, 35, 33, 38, 40, 42, 39, 44, 46, 48, 50, 52, 49, 54]
+    }
+  }
+}
+

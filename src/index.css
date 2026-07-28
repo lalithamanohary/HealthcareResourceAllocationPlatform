@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(25, 159, 230, 0.15), transparent 32%),
+    radial-gradient(circle at 88% 2%, rgba(15, 128, 196, 0.2), transparent 28%),
+    linear-gradient(180deg, #f8fcff 0%, #edf6fb 70%, #e6f1f7 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.panel {
+  @apply rounded-2xl bg-white/95 shadow-panel ring-1 ring-hospital-100;
+}
+
+.input {
+  @apply w-full rounded-lg border border-slate-200 px-3 py-2 text-sm shadow-sm outline-none transition focus:border-hospital-400 focus:ring-2 focus:ring-hospital-200;
+}
+
+.btn-primary {
+  @apply rounded-lg bg-hospital-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-hospital-700 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50;
+}
+
