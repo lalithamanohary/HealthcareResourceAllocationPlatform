@@ -1,208 +1,131 @@
-# Data Science Enabled Healthcare Resource Allocation Platform
+# Healthcare Resource Allocation Platform
 
-Complete full-stack healthcare system with:
-- JWT auth + RBAC (`admin`, `doctor`, `patient`)
-- Hospital resource tracking (beds, ICU, staff)
-- Patient and emergency management
-- ML microservice integration:
-  - LSTM-based patient inflow forecasting
-  - Decision Tree emergency severity classification
-- Live dashboard charts and alerts
+A Node.js/Express + MongoDB backend for a healthcare resource allocation system, with JWT authentication, role-based access control, and optional integration points for an ML prediction service. The repository also includes frontend-oriented React/Vite files in `src/` (mixed with backend code in this snapshot).
 
-## 1) Folder Structure
+## Project Goal
+Help healthcare teams manage core hospital operations (patients, beds, doctors, nurses, appointments, emergencies, and resources) through a secure API that can power a dashboard.
 
+## Key Features
+- JWT authentication and role-based access control (`admin`, `doctor`, `patient`)
+- Patient and medical record management APIs
+- Bed, doctor, nurse, and resource management
+- Appointment and emergency tracking
+- Prediction endpoint integration (for external ML service)
+- MongoDB persistence via Mongoose
+- Seed scripts for demo data
+
+## Tech Stack
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB (Mongoose)
+- **Auth/Security:** JWT, bcryptjs, Helmet, CORS
+- **Frontend (present in repo):** React + Vite-style source files (mixed in `src/`)
+- **Tooling:** Nodemon, Docker Compose (MongoDB service)
+
+## Project Structure (actual)
 ```text
-Healthcare Resource Allocation Platform/
-├─ backend/
-│  ├─ .env.example
-│  ├─ package.json
-│  └─ src/
-│     ├─ app.js
-│     ├─ server.js
-│     ├─ config/
-│     │  └─ db.js
-│     ├─ controllers/
-│     │  ├─ authController.js
-│     │  ├─ emergencyController.js
-│     │  ├─ patientController.js
-│     │  ├─ predictController.js
-│     │  └─ resourceController.js
-│     ├─ middleware/
-│     │  ├─ asyncHandler.js
-│     │  ├─ auth.js
-│     │  ├─ errorHandler.js
-│     │  └─ validateRequest.js
-│     ├─ models/
-│     │  ├─ Emergency.js
-│     │  ├─ Patient.js
-│     │  ├─ Prediction.js
-│     │  ├─ Resource.js
-│     │  └─ User.js
-│     ├─ routes/
-│     │  ├─ authRoutes.js
-│     │  ├─ emergencyRoutes.js
-│     │  ├─ patientRoutes.js
-│     │  ├─ predictRoutes.js
-│     │  └─ resourceRoutes.js
-│     ├─ seed/
-│     │  └─ seedData.js
-│     └─ services/
-│        └─ mlService.js
-├─ frontend/
-│  ├─ .env.example
-│  ├─ index.html
-│  ├─ package.json
-│  ├─ postcss.config.js
-│  ├─ tailwind.config.js
-│  ├─ vite.config.js
-│  └─ src/
-│     ├─ App.jsx
-│     ├─ index.css
-│     ├─ main.jsx
-│     ├─ components/
-│     │  ├─ AlertBanner.jsx
-│     │  ├─ KpiCard.jsx
-│     │  ├─ Navbar.jsx
-│     │  └─ ProtectedRoute.jsx
-│     ├─ context/
-│     │  └─ AuthContext.jsx
-│     ├─ pages/
-│     │  ├─ Dashboard.jsx
-│     │  ├─ Emergency.jsx
-│     │  ├─ Login.jsx
-│     │  ├─ Patients.jsx
-│     │  └─ Register.jsx
-│     └─ services/
-│        └─ api.js
-├─ ml-service/
-│  ├─ app.py
-│  ├─ requirements.txt
-│  ├─ models/
-│  └─ utils/
-├─ sample-data/
-│  └─ sample-payloads.json
-├─ docker-compose.yml
-└─ README.md
+HealthcareResourceAllocationPlatform/
+├── src/                      # Backend + frontend source files (mixed in this repo snapshot)
+│   ├── server.js             # Backend entry point
+│   ├── app.js                # Express app setup
+│   ├── config/               # DB config
+│   ├── controllers/          # API controllers
+│   ├── middleware/           # Auth/validation/error handling
+│   ├── models/               # Mongoose models
+│   ├── routes/               # Express routes
+│   ├── seed/                 # Seed scripts
+│   ├── services/             # API/ML service helpers
+│   ├── pages/                # React pages
+│   ├── components/           # React components
+│   └── context/              # React auth/context
+├── sample-data/              # Sample payloads
+├── .env.example              # Environment variable template
+├── docker-compose.yml        # MongoDB container
+├── package.json              # Backend scripts/dependencies
+├── index.html                # Frontend HTML entry
+└── README.md
 ```
 
-## 2) API Coverage
+> Note: This repository snapshot mixes backend and frontend files under `src/` and does not include a separate `ml-service/` folder. The README reflects the actual layout.
 
-Implemented exactly as requested:
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/patients`
-- `POST /api/patients`
-- `PUT /api/patients/:id`
-- `DELETE /api/patients/:id`
-- `GET /api/resources`
-- `PUT /api/resources`
-- `GET /api/emergency`
-- `POST /api/emergency`
-- `GET /api/predict`
-- `POST /api/predict`
-
-ML service:
-- `POST /predict-demand` (LSTM)
-- `POST /classify-emergency` (Decision Tree)
-
-## 3) Database Design (Mongoose)
-
-Collections implemented:
-- `users`
-- `patients`
-- `resources`
-- `emergency`
-- `predictions`
-
-All required fields from your schema are included, with optional additions for ML metadata in `emergency` (`vitals`, `confidence`).
-
-## 4) Setup Instructions
-
+## Setup & Run
 ### Prerequisites
-- Node.js 18+
-- Python 3.10+
-- MongoDB running locally on `mongodb://127.0.0.1:27017`
-  - Optional: `docker compose up -d` (from repo root)
+- Node.js 18+ and npm
+- MongoDB (local install) **or** Docker
 
-### Backend
-
+### 1. Install dependencies
 ```bash
-cd backend
 npm install
 ```
 
-PowerShell:
-```powershell
-Copy-Item .env.example .env
-```
+### 2. Configure environment variables
+Create a local `.env` file from `.env.example` and update values as needed:
 
-Start backend:
 ```bash
-npm run dev
+# Windows PowerShell
+Copy-Item .env.example .env
+
+# macOS/Linux
+cp .env.example .env
 ```
 
-Seed sample data:
+Important variables:
+- `MONGO_URI` – MongoDB connection string
+- `JWT_SECRET` – secret for signing JWTs (set a strong value locally)
+- `ML_SERVICE_URL` – optional external ML service URL
+- `CORS_ORIGIN` – frontend origin
+
+### 3. Start MongoDB (optional via Docker)
+```bash
+docker compose up -d
+```
+
+### 4. Seed demo data (optional)
 ```bash
 npm run seed
+# or
+npm run seed:demo
 ```
 
-### ML Service
-
+### 5. Run the backend
 ```bash
-cd ml-service
-python -m venv .venv
-```
-
-PowerShell:
-```powershell
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app:app --reload --port 8000
-```
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-```
-
-PowerShell:
-```powershell
-Copy-Item .env.example .env
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173`.
+Backend runs on `http://localhost:5000` by default (or `PORT` from `.env`).
 
-## 5) Sample Credentials
+## API Overview
+Base URL: `http://localhost:5000/api`
 
-After running `npm run seed` in `backend`:
-- Admin: `admin@healthcare.com` / `Admin@123`
-- Doctor: `doctor@healthcare.com` / `Doctor@123`
-- Patient: `patient@healthcare.com` / `Patient@123`
+Common endpoint groups (see `src/routes/` for full details):
+- `/auth` – register/login
+- `/patients` – patient CRUD
+- `/resources` – resource management
+- `/beds` – bed management
+- `/doctors`, `/nurses` – staff management
+- `/appointments` – appointments
+- `/emergency` – emergency cases
+- `/medical-records` – records
+- `/predict` – prediction endpoints (ML integration)
 
-## 6) Dashboard Features Delivered
+## Workflow
+```mermaid
+flowchart LR
+    A[User / Frontend Client] --> B[Express API Routes]
+    B --> C[Auth & Validation Middleware]
+    C --> D[Controllers]
+    D --> E[(MongoDB via Mongoose)]
+    D --> F[Optional ML Service]
+    F --> D
+    D --> G[JSON Response to Client]
+```
 
-- Real-time polling every 15s
-- KPI cards (Beds, ICU, Staff, Active Patients)
-- Line chart: patient demand trend
-- Bar chart: bed and ICU utilization
-- Alerts for:
-  - low bed threshold
-  - ICU full
-  - high emergency events
-  - predicted demand overflow
+## Security & Hygiene Notes
+- Do **not** commit `.env` files or secrets.
+- Rotate/change any secrets that were ever exposed.
+- This repo snapshot should be further split into `backend/` and `frontend/` packages for a production-ready setup.
 
-## 7) Security Implemented
-
-- Password hashing with `bcryptjs`
-- JWT token auth
-- Role-based access control middleware
-- Request validation and centralized error handling
-
-## 8) Notes
-
-- Backend gracefully falls back to heuristic predictions/classification if ML service is unreachable.
-- `sample-data/sample-payloads.json` contains request examples for API testing tools.
-
+## Next Improvements (recommended)
+- Split frontend/backend into separate folders with their own `package.json` files
+- Add automated tests (API + UI)
+- Add request schema validation coverage for all endpoints
+- Add CI lint/test workflow
